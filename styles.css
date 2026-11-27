@@ -714,3 +714,5 @@ header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 /* Centre the hero buttons and the follower line under them. */
 #top .hero-actions { justify-content: center; }
 #top .hero-actions + p { text-align: center; }
+/* Centre the "Where I most want to work" box. */
+#top .hero-metrics > article:last-child > p, #top .hero-metrics > article:last-child > ul { justify-content: center; text-align: center; }
