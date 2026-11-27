@@ -55,6 +55,19 @@
     try { localStorage.setItem("lang", lang); } catch {}
   };
 
+  // Projects menu: the arrow opens the list on touch screens; hover and focus work through CSS.
+  for (const toggle of document.querySelectorAll(".sub-toggle")) {
+    const item = toggle.parentElement;
+    const set = (open) => { item.classList.toggle("open", open); toggle.setAttribute("aria-expanded", String(open)); };
+    toggle.addEventListener("click", () => set(!item.classList.contains("open")));
+    document.addEventListener("click", (e) => { if (!item.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      set(false);
+      if (item.contains(document.activeElement)) document.activeElement.blur();
+    });
+  }
+
   const dropdown = document.querySelector(".lang-menu");
   for (const el of document.querySelectorAll("button[data-lang]")) el.addEventListener("click", () => { setLang(el.dataset.lang); dropdown.open = false; });
   document.addEventListener("click", (e) => { if (!dropdown.contains(e.target)) dropdown.open = false; });
