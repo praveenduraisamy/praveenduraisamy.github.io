@@ -637,11 +637,11 @@ h1, h2, h3, blockquote { overflow-wrap: break-word; hyphens: auto; }
 .article time { font-size: 14px; color: var(--muted-foreground); }
 @media (max-width: 639px) { .cta-row > a { width: 100%; } }
 @media (min-width: 640px) { .hero-actions { flex-wrap: wrap; } }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .lang { display: none; }
   .lang-menu { display: block; }
 }
-@media (min-width: 640px) and (max-width: 767px) { header .header-linkedin { display: none; } }
+@media (min-width: 640px) and (max-width: 767.98px) { header .header-linkedin { display: none; } }
 header a[href$="#top"], header a[href^="index.html"][href$="#top"] { white-space: nowrap; }
 header a[href$="#top"] img { flex-shrink: 0; }
 .flag { width: 18px; height: 12px; flex-shrink: 0; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
@@ -653,7 +653,7 @@ header a[href$="#top"] img { flex-shrink: 0; }
 .lang-list { position: absolute; right: 0; top: 46px; display: grid; gap: 2px; min-width: 90px; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); }
 .lang-list button { padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .lang-list button[aria-pressed="true"] { background: var(--secondary); }
-@media (max-width: 767px) { .lang-menu { display: block; } }
+@media (max-width: 767.98px) { .lang-menu { display: block; } }
 header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 @media (min-width: 1440px) { header nav[aria-label] a[data-nav] { padding-left: 11px; padding-right: 11px; } }
 @media (min-width: 1024px) and (max-width: 1151px) {
@@ -716,3 +716,92 @@ header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 #top .hero-actions + p { text-align: center; }
 /* Centre the "Where I most want to work" box. */
 #top .hero-metrics > article:last-child > p, #top .hero-metrics > article:last-child > ul { justify-content: center; text-align: center; }
+
+/* Theme switch, styled like the language switch. */
+.theme { display: flex; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; }
+.theme button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; cursor: pointer; }
+.theme button:hover { background: var(--secondary); }
+.theme button[aria-pressed="true"] { background: var(--primary); color: var(--background); }
+.theme svg { width: 15px; height: 15px; }
+/* On phones one button is enough: it shows the theme you can switch to. */
+@media (max-width: 767.98px) {
+  .theme { padding: 0; }
+  .theme button { width: 38px; height: 38px; }
+  .theme button[aria-pressed="true"] { display: none; }
+}
+
+/* On very narrow phones the name takes two lines, so it never runs under the language button. */
+@media (max-width: 389.98px) {
+  header a[href$="#top"], header a[href^="index.html"][href$="#top"] { white-space: normal; font-size: 14px; line-height: 1.15; }
+}
+
+.theme.theme-menu { display: none; }
+/* Narrow phones have no room beside the name, so the buttons move into the menu. */
+@media (max-width: 479.98px) {
+  header .theme { display: none; }
+  header .theme.theme-menu { display: flex; width: max-content; margin: 8px 16px; padding: 3px; }
+  header .theme.theme-menu button { display: grid; width: 44px; height: 38px; }
+}
+
+/* Make room for the theme buttons in the header. */
+@media (min-width: 768px) and (max-width: 899.98px) { header .header-linkedin { display: none; } }
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  html[lang="fr"] header nav[aria-label] a[data-nav] { padding-left: 5px; padding-right: 5px; font-size: 13px; }
+}
+/* The longer French menu has no room for flags on the narrowest desktop screens. */
+@media (min-width: 1024px) and (max-width: 1099.98px) { html[lang="fr"] header .lang .flag { display: none; } }
+@media (min-width: 1440px) {
+  header .flex.h-16 { gap: 8px; }
+  header nav[aria-label] a[data-nav] { padding-left: 8px; padding-right: 8px; }
+  html[lang="fr"] header nav[aria-label] a[data-nav] { padding-left: 5px; padding-right: 5px; }
+}
+
+/* Dark theme. Light rules above stay as they were. */
+:root { color-scheme: light; }
+:root.dark {
+  color-scheme: dark;
+  background: #0b1209;
+  --background: #0b1209;
+  --foreground: #eef4e8;
+  --card: #141f11;
+  --card-foreground: #eef4e8;
+  --popover: #141f11;
+  --popover-foreground: #eef4e8;
+  --primary: #eef4e8;
+  --secondary: #1a2716;
+  --secondary-foreground: #eef4e8;
+  --muted: #1a2716;
+  --muted-foreground: #a8b8a3;
+  --border: #2c3d27;
+  --input: #2c3d27;
+  --ring: #9ef269;
+}
+:root.dark body { background-color: var(--background); color: var(--foreground); }
+
+/* Large green panels stay deep green, a step lighter than the page. */
+:root.dark :is(article, div).bg-primary {
+  --primary: #1b3115;
+  --background: #f4f8ef;
+  --foreground: #f4f8ef;
+  --border: #35502c;
+  box-shadow: inset 0 0 0 1px #35502c;
+}
+
+/* Lime and lilac cards keep their brand colour, so their text stays dark. */
+:root.dark :is(.bg-accent, .bg-lilac) {
+  --background: #f9f9f5;
+  --foreground: #0c2309;
+  --primary: #0c2309;
+  --secondary: #eeefe6;
+  --muted-foreground: #334231;
+  --border: rgb(12 35 9 / 0.18);
+  color: #0c2309;
+}
+:root.dark .bg-lilac { --lilac: #d3c0fb; }
+:root.dark .bg-primary-foreground.text-primary { color: #0c2309; }
+
+/* Raised project panel on a dark page. Logo tiles and the spreadsheet stay white. */
+:root.dark .project-card { box-shadow: 0 22px 44px rgb(0 0 0 / 0.55), 0 4px 10px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -3px 6px rgb(0 0 0 / 0.3); }
+:root.dark :is(.project-logo, .project-window) { box-shadow: 0 8px 18px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4); }
+:root.dark .project-open { background: #0c2309; color: #9ef269; }
+:root.dark .sub-list { box-shadow: 0 14px 30px rgb(0 0 0 / 0.5); }
