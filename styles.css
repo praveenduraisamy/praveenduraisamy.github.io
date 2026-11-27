@@ -711,3 +711,6 @@ header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 #contact > div { text-align: center; }
 #contact > div > h2, #contact > div > p { margin-left: auto; margin-right: auto; }
 #contact .cta-row { justify-content: center; }
+/* Centre the hero buttons and the follower line under them. */
+#top .hero-actions { justify-content: center; }
+#top .hero-actions + p { text-align: center; }
