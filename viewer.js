@@ -173,8 +173,9 @@
     formula.textContent = "";
   }
 
-  function open(card) {
-    data = window.PROJECT_DATA[card.dataset.open];
+  function open(button) {
+    const card = button.closest(".project-card");
+    data = window.PROJECT_DATA[button.dataset.open];
     pagesPattern = card.dataset.pages;
     title.textContent = card.dataset.name;
     tabs.replaceChildren();
@@ -187,10 +188,11 @@
     });
     zoom = 1;
     dialog.showModal();
-    show(0);
+    // The PDF link opens straight on the reading guide.
+    show("guide" in button.dataset ? data.sheets.length : 0);
   }
 
-  for (const card of document.querySelectorAll("[data-open]")) card.addEventListener("click", () => open(card));
+  for (const button of document.querySelectorAll("[data-open]")) button.addEventListener("click", () => open(button));
   dialog.querySelector(".xl-close").addEventListener("click", () => dialog.close());
   for (const button of dialog.querySelectorAll("[data-zoom]")) {
     button.addEventListener("click", () => {
