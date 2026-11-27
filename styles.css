@@ -701,3 +701,13 @@ header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 /* Long German words must not widen the Thinking cards on narrow phones. */
 #thinking .grid > * { min-width: 0; }
 @media (max-width: 399px) { html:not([lang="en"]) #thinking blockquote { font-size: 2.25rem; } }
+/* Section introductions span the page width, with justified text. */
+#top p.max-w-xl, #about > .max-w-3xl, #leadership > .max-w-3xl, #skills > .max-w-3xl,
+#about > .max-w-3xl > p, #leadership > .max-w-3xl > p { max-width: none; }
+@media (min-width: 640px) {
+  #top p.max-w-xl, #about > .max-w-3xl > p:last-child, #leadership > .max-w-3xl > p:last-child { text-align: justify; hyphens: auto; text-wrap: wrap; }
+}
+/* Contact box: everything centred. */
+#contact > div { text-align: center; }
+#contact > div > h2, #contact > div > p { margin-left: auto; margin-right: auto; }
+#contact .cta-row { justify-content: center; }
