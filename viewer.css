@@ -22,7 +22,8 @@
 @media (min-width: 1024px) {
   .project-card { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); gap: 24px; }
   .project-info { align-self: center; }
-  .project-logos { flex-direction: column; flex-wrap: nowrap; }
+  /* Each logo sits 0.25in in from the top and bottom, towards the other. */
+  .project-logos { flex-direction: column; flex-wrap: nowrap; padding-block: 0.25in; }
 }
 
 /* Viewer window */
