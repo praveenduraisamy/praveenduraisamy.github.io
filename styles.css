@@ -716,6 +716,16 @@ header nav[aria-label] a[data-nav] { display: block; white-space: nowrap; }
 #top .hero-actions + p { text-align: center; }
 /* Centre the "Where I most want to work" box. */
 #top .hero-metrics > article:last-child > p, #top .hero-metrics > article:last-child > ul { justify-content: center; text-align: center; }
+/* Static role strip: one centred row on wide screens, wrapping on narrow ones. */
+.role-strip > ul { flex-wrap: wrap; justify-content: center; width: 100%; row-gap: 8px; }
+.role-strip li { font-size: clamp(18px, 2.2vw, 30px); }
+.role-strip li > span:first-child { padding-inline: clamp(10px, 1.4vw, 22px); }
+.role-strip li > span[aria-hidden] { flex-shrink: 0; width: 8px; height: 8px; }
+.role-strip li:last-child > span[aria-hidden] { display: none; }
+/* Buttons animate only what changes on hover, focus and press. */
+.transition-all { transition-property: color, background-color, border-color, opacity, box-shadow, translate; }
+/* Normal letter spacing on the small name in the header. */
+header a[href$="#top"] { letter-spacing: normal; }
 
 /* Theme switch, styled like the language switch. */
 .theme { display: flex; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; }

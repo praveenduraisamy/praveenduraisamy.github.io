@@ -6,7 +6,7 @@
 .project-info h2 { font-weight: 800; line-height: 1.2; }
 .project-meta { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; font-size: clamp(22px, 2.4vw, 30px); }
 .project-name { display: block; margin-top: 10px; font-size: clamp(28px, 3.2vw, 40px); }
-.project-pdf { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 16px; font-style: italic; text-align: left; cursor: pointer; }
+.project-pdf { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 16px; text-align: left; cursor: pointer; }
 .project-pdf span { text-decoration: underline; text-underline-offset: 4px; }
 .pdf-icon { flex-shrink: 0; width: 26px; height: 30px; }
 .project-logos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -96,7 +96,7 @@
 /* Seven menu links: keep the French header on one line. */
 header .header-linkedin { white-space: nowrap; }
 @media (min-width: 1440px) {
-  html[lang="fr"] header nav[aria-label] a[data-nav] { padding-left: 7px; padding-right: 7px; font-size: 13px; }
+  html[lang="fr"] header nav[aria-label] a[data-nav] { padding-left: 6px; padding-right: 6px; font-size: 13px; }
   html[lang="fr"] header .header-linkedin { padding-left: 12px; padding-right: 12px; font-size: 13px; }
 }
 
