@@ -17,6 +17,19 @@ Background in robotics engineering and business development in deeptech. Preferr
 
 M&A, Private Equity, Venture Capital, Strategy Consulting, Audit, Transaction Services, FP&A (Financial Planning & Analysis), Private Credit, Debt, Asset Management
 
+## Job description terms by role
+
+Common terms from internship postings for these fields. This list describes the roles, not a list of my skills.
+
+- M&A: financial modelling, company valuation, pitch and transaction materials, sector research, Excel, PowerPoint
+- Private Equity: deal screening, due diligence, financial modelling, valuation, investment memos, market research
+- Venture Capital: deal sourcing, startup research, market and company analysis, due diligence, portfolio analysis
+- Strategy Consulting: primary and secondary research, market and competitor analysis, problem solving, client presentations
+- Audit: external audit, internal audit, IFRS, US GAAP, Sarbanes-Oxley, audit files
+- Transaction Services: financial due diligence, quality of earnings, working capital, debt-like items, buy-side, sell-side
+- FP&A: budgeting, forecasting, variance analysis, financial reporting, dashboards, Power BI, month-end close
+- Private Credit and Debt: direct lending, credit analysis, capital structure, cash flow projections, credit proposals
+
 ## Experience
 
 - Financial Business Analyst, ITSS Luxembourg (Jul–Sep 2026): EUR 167K of budgets and forecasts under monthly variance analysis.
