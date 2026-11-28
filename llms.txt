@@ -6,16 +6,16 @@ Background in robotics engineering and business development in deeptech. Preferr
 
 ## Areas of interest for internships
 
-- Audit
-- FP&A (Financial Planning & Analysis)
 - M&A (Mergers & Acquisitions)
-- Transaction Services
-- Venture Capital (VC)
 - Private Equity (PE)
-- Private Credit
-- Debt
-- Asset Management
-- Strategy
+- Venture Capital (VC)
+- Strategy Consulting
+- Audit
+- Transaction Services
+
+## Keywords
+
+M&A, Private Equity, Venture Capital, Strategy Consulting, Audit, Transaction Services, FP&A (Financial Planning & Analysis), Private Credit, Debt, Asset Management
 
 ## Experience
 
