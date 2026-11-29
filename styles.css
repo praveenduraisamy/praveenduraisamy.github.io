@@ -628,12 +628,10 @@ h1, h2, h3, blockquote { overflow-wrap: break-word; hyphens: auto; }
 .outline-cta { border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
 .post-link { display: block; border-radius: 8px; }
 .post-link:hover p:first-child { text-decoration: underline; text-underline-offset: 4px; }
-.article-index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.article-index a { padding: 8px 16px; border-radius: 999px; background: var(--secondary); font-size: 14px; font-weight: 600; }
-.article { max-width: 52rem; margin-top: 24px; scroll-margin-top: 100px; }
-.article p, .article li { margin-top: 16px; line-height: 1.7; }
+.article { margin-top: 24px; scroll-margin-top: 100px; }
+.article li { margin-top: 8px; line-height: 1.6; }
 .article ul { list-style: disc; padding-left: 20px; }
-.article .article-link { display: inline-block; margin-top: 28px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.article .article-link { display: inline-block; margin-top: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .article time { font-size: 14px; color: var(--muted-foreground); }
 @media (max-width: 639px) { .cta-row > a { width: 100%; } }
 @media (min-width: 640px) { .hero-actions { flex-wrap: wrap; } }
