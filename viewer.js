@@ -88,22 +88,6 @@
     return wrap;
   }
 
-  // A link to a folder, or to a project inside one, opens that folder first.
-  const reveal = (hash) => {
-    const target = hash && document.getElementById(hash.slice(1));
-    const group = target && target.closest(".project-group");
-    if (!group || group.open) return;
-    group.open = true;
-    target.scrollIntoView();
-  };
-  window.addEventListener("hashchange", () => reveal(location.hash));
-  // Choosing the same menu link twice changes no hash, so clicks are watched too.
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href*="#"]');
-    if (link && link.pathname === location.pathname) setTimeout(() => reveal(link.hash));
-  });
-  reveal(location.hash);
-
   // Small picture of one sheet on each project card.
   for (const holder of document.querySelectorAll("[data-preview]")) {
     const data = window.PROJECT_DATA[holder.dataset.preview];

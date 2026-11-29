@@ -1,17 +1,27 @@
 /* Project rows: title and PDF link, the two company logos, then the model preview. */
-.project-grid { display: grid; gap: 40px; }
-.project-group { margin-top: 32px; scroll-margin-top: 100px; }
-.project-category { display: flex; align-items: center; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--border); list-style: none; cursor: pointer; }
-.project-category::-webkit-details-marker { display: none; }
-.project-category h2 { min-width: 0; font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; line-height: 1.25; }
-.folder-icon { flex-shrink: 0; width: 30px; height: 30px; }
-.folder-open, .project-group[open] > summary .folder-shut { display: none; }
-.project-group[open] > summary .folder-open { display: block; }
-.folder-count { flex-shrink: 0; margin-left: auto; color: var(--muted-foreground); font-size: 14px; font-weight: 700; }
-/* The line down the left shows what sits inside the folder. */
-.folder-inside { margin-left: 6px; padding: 16px 0 4px 10px; border-left: 2px solid var(--border); }
-@media (min-width: 640px) { .folder-inside { margin-left: 14px; padding-left: 28px; } }
-.project-soon { color: var(--muted-foreground); }
+.model-columns { display: grid; column-gap: 0; margin-top: 40px; }
+.model-column { min-width: 0; padding-block: 16px; border-top: 1px solid var(--border); scroll-margin-top: 100px; }
+.model-column h2 { display: flex; align-items: flex-start; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+.model-column h2 span { min-width: 0; }
+.folder-icon { flex-shrink: 0; width: 24px; height: 24px; margin-top: 1px; }
+.model-column ul { margin-top: 12px; padding-left: 20px; list-style: disc; }
+.model-column li + li { margin-top: 6px; }
+.model-column a { display: inline-block; padding-block: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.project-soon { margin-top: 12px; padding-block: 4px; color: var(--muted-foreground); font-size: 15px; }
+@media (min-width: 640px) {
+  .model-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-column { padding-inline: 20px; }
+  .model-column:nth-child(even) { border-left: 1px solid var(--border); }
+}
+/* Four across: the headings share one row, so the first project in every column starts at the same height. */
+@media (min-width: 1024px) {
+  .model-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; border-bottom: 1px solid var(--border); }
+  .model-column { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+  .model-column + .model-column { border-left: 1px solid var(--border); }
+  /* The icon sits above the name, which then has the full column width. */
+  .model-column h2 { flex-direction: column; gap: 8px; }
+}
+.project-grid { display: grid; gap: 40px; margin-top: 48px; }
 .project-card { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 100px; padding: 18px; border: 1px solid var(--border); border-radius: 32px; background: var(--secondary); box-shadow: 0 22px 44px rgb(12 35 9 / 0.14), 0 4px 10px rgb(12 35 9 / 0.08), inset 0 2px 0 rgb(255 255 255 / 0.85), inset 0 -3px 6px rgb(12 35 9 / 0.08); }
 .project-logo, .project-window { box-shadow: 0 8px 18px rgb(12 35 9 / 0.14), 0 1px 3px rgb(12 35 9 / 0.1); }
 @media (min-width: 640px) { .project-card { padding: 32px; } }
