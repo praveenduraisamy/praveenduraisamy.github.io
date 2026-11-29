@@ -1,12 +1,16 @@
 /* Project rows: title and PDF link, the two company logos, then the model preview. */
 .model-columns { display: grid; column-gap: 0; margin-top: 40px; }
-.model-column { min-width: 0; padding-block: 16px; border-top: 1px solid var(--border); scroll-margin-top: 100px; }
-.model-column h2 { display: flex; align-items: flex-start; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.3; }
-.model-column h2 span { min-width: 0; }
+.model-column { min-width: 0; padding: 16px 12px; border-top: 1px solid var(--border); scroll-margin-top: 100px; }
+.model-column h2 { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.model-folder { display: flex; align-items: flex-start; gap: 10px; padding-block: 4px; border-radius: 8px; }
+.model-folder span { min-width: 0; }
+.model-folder:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.model-folder[aria-current] .folder-icon { fill: currentColor; fill-opacity: 0.25; }
+.model-column.is-selected { background: var(--secondary); }
 .folder-icon { flex-shrink: 0; width: 24px; height: 24px; margin-top: 1px; }
 .model-column ul { margin-top: 12px; padding-left: 20px; list-style: disc; }
 .model-column li + li { margin-top: 6px; }
-.model-column a { display: inline-block; padding-block: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.model-column li a { display: inline-block; padding-block: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .project-soon { margin-top: 12px; padding-block: 4px; color: var(--muted-foreground); font-size: 15px; }
 @media (min-width: 640px) {
   .model-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -19,9 +23,10 @@
   .model-column { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
   .model-column + .model-column { border-left: 1px solid var(--border); }
   /* The icon sits above the name, which then has the full column width. */
-  .model-column h2 { flex-direction: column; gap: 8px; }
+  .model-folder { flex-direction: column; gap: 8px; }
 }
 .project-grid { display: grid; gap: 40px; margin-top: 48px; }
+.project-card[hidden] { display: none; }
 .project-card { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 100px; padding: 18px; border: 1px solid var(--border); border-radius: 32px; background: var(--secondary); box-shadow: 0 22px 44px rgb(12 35 9 / 0.14), 0 4px 10px rgb(12 35 9 / 0.08), inset 0 2px 0 rgb(255 255 255 / 0.85), inset 0 -3px 6px rgb(12 35 9 / 0.08); }
 .project-logo, .project-window { box-shadow: 0 8px 18px rgb(12 35 9 / 0.14), 0 1px 3px rgb(12 35 9 / 0.1); }
 @media (min-width: 640px) { .project-card { padding: 32px; } }

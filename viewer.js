@@ -88,6 +88,31 @@
     return wrap;
   }
 
+  // "#dcf" shows that folder's cards; "#a-project" shows that one card. With neither, no card shows.
+  const cards = [...document.querySelectorAll(".project-card")];
+  const columns = [...document.querySelectorAll(".model-column")];
+  const choose = () => {
+    const id = location.hash.slice(1);
+    const card = cards.find((c) => c.id === id);
+    const folder = card ? card.dataset.category : id;
+    for (const column of columns) {
+      const on = column.id === folder;
+      column.classList.toggle("is-selected", on);
+      const link = column.querySelector(".model-folder");
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    for (const c of cards) c.hidden = card ? c !== card : c.dataset.category !== folder;
+    const first = cards.find((c) => !c.hidden);
+    if (first) first.scrollIntoView({ block: "nearest" });
+  };
+  window.addEventListener("hashchange", choose);
+  // Choosing the same link twice changes no hash, so clicks are watched too.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href*="#"]');
+    if (link && link.pathname === location.pathname) setTimeout(choose);
+  });
+
   // Small picture of one sheet on each project card.
   for (const holder of document.querySelectorAll("[data-preview]")) {
     const data = window.PROJECT_DATA[holder.dataset.preview];
@@ -97,6 +122,8 @@
     new ResizeObserver(fit).observe(holder);
     fit();
   }
+
+  choose();
 
   const dialog = document.getElementById("viewer");
   const grid = dialog.querySelector(".xl-scroll");
