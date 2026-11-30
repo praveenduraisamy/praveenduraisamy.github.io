@@ -40,6 +40,6 @@ Common terms from internship postings for these fields. This list describes the 
 ## Pages
 
 - [Home](/): profile, experience and skills
-- [Projects](/projects.html): project work, including Thales & Lumibird
+- [Projects](/projects.html): project work, including Thales & Lumibird (DCF) and Zydus & Sintetica (LBO)
 - [Articles](/articles.html): writing on deals
 - [LinkedIn](https://www.linkedin.com/in/praveend-finance): professional profile

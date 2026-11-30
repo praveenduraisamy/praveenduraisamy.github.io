@@ -82,7 +82,7 @@
       fill.style.left = (bar.low / max) * 100 + "%";
       fill.style.width = ((bar.high - bar.low) / max) * 100 + "%";
       track.append(fill);
-      line.append(el("span", "xl-bar-label", bar.label), track, el("span", "xl-bar-range", `€${bar.low.toFixed(2)} – €${bar.high.toFixed(2)}`));
+      line.append(el("span", "xl-bar-label", bar.label), track, el("span", "xl-bar-range", bar.lowText ? `${bar.lowText} – ${bar.highText}` : `€${bar.low.toFixed(2)} – €${bar.high.toFixed(2)}`));
       wrap.append(line);
     }
     return wrap;
