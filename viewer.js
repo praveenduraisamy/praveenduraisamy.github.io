@@ -103,6 +103,8 @@
       else link.removeAttribute("aria-current");
     }
     for (const c of cards) c.hidden = card ? c !== card : c.dataset.category !== folder;
+    // A folder shows its newest three in full and the older ones as short rows. One chosen project is always full.
+    cards.filter((c) => !c.hidden).forEach((c, i) => c.classList.toggle("project-compact", !card && i >= 3));
     const first = cards.find((c) => !c.hidden);
     if (first) first.scrollIntoView({ block: "nearest" });
   };
