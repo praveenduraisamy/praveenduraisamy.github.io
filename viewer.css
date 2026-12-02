@@ -55,7 +55,7 @@
 .project-compact .project-logo, .project-compact .project-logo-small { width: 104px; height: 44px; font-size: 14px; }
 .project-compact .project-logo img { max-height: 26px; }
 @media (min-width: 1024px) {
-  .project-card.project-compact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .project-card.project-compact { grid-template-columns: minmax(0, max-content) auto; align-items: center; }
   .project-compact .project-logos, .project-compact .project-logos:has(> :nth-child(3)) { grid-row: 1; grid-column: 2; flex-direction: row; padding-block: 0; }
 }
 .project-logos { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -75,12 +75,21 @@
 .project-shot table { transform-origin: top left; }
 .project-open { position: absolute; right: 14px; bottom: 14px; padding: 9px 16px; border-radius: 999px; background: var(--primary); color: var(--background); font-size: 13px; font-weight: 700; }
 @media (min-width: 1024px) {
-  .project-card { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+  .project-card { grid-template-columns: minmax(0, max-content) auto; justify-content: start; column-gap: 56px; row-gap: 24px; }
   .project-info { align-self: center; }
   /* Each logo sits 0.25in in from the top and bottom, towards the other. */
   .project-logos { flex-direction: column; flex-wrap: nowrap; padding-block: 0.25in; }
   /* Three logos fill the height without the inset. */
   .project-logos:has(> :nth-child(3)) { padding-block: 0; }
+}
+
+/* Wide screens: two cards side by side. A short row always spans both. */
+@media (min-width: 1280px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-card:not(.project-compact) { padding: 28px; column-gap: 32px; }
+  .project-card:not(.project-compact) .project-name { font-size: 30px; }
+  .project-card:not(.project-compact) .project-meta { font-size: 20px; }
+  .project-card.project-compact { grid-column: 1 / -1; }
 }
 
 /* Viewer window */
