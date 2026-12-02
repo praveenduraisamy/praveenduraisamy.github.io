@@ -206,9 +206,12 @@
     const card = button.closest(".project-card");
     data = window.PROJECT_DATA[button.dataset.open];
     pagesPattern = card.dataset.pages;
-    title.textContent = card.dataset.name;
+    const pdf = "guide" in button.dataset;
+    // The PDF button opens a plain page viewer; the model button opens the Excel-style viewer.
+    dialog.classList.toggle("xl-pdf-mode", pdf);
+    title.textContent = pdf ? card.dataset.name + " – " + dialog.querySelector(".xl-guide-name").textContent : card.dataset.name;
     tabs.replaceChildren();
-    [...data.sheets.map((s) => s.name), dialog.querySelector(".xl-guide-name").textContent].forEach((name, i) => {
+    data.sheets.map((s) => s.name).forEach((name, i) => {
       const tab = el("button", "", name);
       tab.type = "button";
       tab.setAttribute("role", "tab");
@@ -217,8 +220,7 @@
     });
     zoom = 1;
     dialog.showModal();
-    // The PDF link opens straight on the reading guide.
-    show("guide" in button.dataset ? data.sheets.length : 0);
+    show(pdf ? data.sheets.length : 0);
   }
 
   for (const button of document.querySelectorAll("[data-open]")) button.addEventListener("click", () => open(button));

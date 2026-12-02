@@ -40,6 +40,10 @@
 .project-btn-pdf { background: transparent; color: var(--primary); }
 .project-btn-pdf:hover { background: var(--primary); color: var(--background); }
 .project-btn .pdf-icon { width: 18px; height: 21px; }
+.project-btn .xl-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; }
+/* PDF viewer: pages only, no sheet bar or tabs. */
+.xl-pdf-mode .xl-top-bar { background: #c62828; }
+.xl-pdf-mode .xl-badge, .xl-pdf-mode .xl-formula-bar, .xl-pdf-mode .xl-tabs { display: none; }
 .pdf-icon { flex-shrink: 0; width: 26px; height: 30px; }
 /* Older projects in a folder: one short row with the name, logos and the same two buttons. */
 .project-card.project-compact { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 22px; border-radius: 22px; }
@@ -71,7 +75,7 @@
 .project-shot table { transform-origin: top left; }
 .project-open { position: absolute; right: 14px; bottom: 14px; padding: 9px 16px; border-radius: 999px; background: var(--primary); color: var(--background); font-size: 13px; font-weight: 700; }
 @media (min-width: 1024px) {
-  .project-card { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); gap: 24px; }
+  .project-card { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
   .project-info { align-self: center; }
   /* Each logo sits 0.25in in from the top and bottom, towards the other. */
   .project-logos { flex-direction: column; flex-wrap: nowrap; padding-block: 0.25in; }
