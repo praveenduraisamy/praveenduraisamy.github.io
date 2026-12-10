@@ -1,5 +1,5 @@
 /* Project rows: title and PDF link, the two company logos, then the model preview. */
-.model-group { margin-top: 40px; }
+.model-group { margin-top: 40px; scroll-margin-top: 100px; }
 .group-title { margin-bottom: 14px; font-size: 24px; font-weight: 800; line-height: 1.25; }
 .sub-group { display: block; padding: 10px 12px 2px; font-size: 11px; font-weight: 800; color: var(--muted-foreground); }
 .sub-list-mobile .sub-group { padding-left: 16px; }
@@ -155,10 +155,18 @@
 .has-sub { position: relative; display: flex; align-items: center; }
 .sub-toggle { display: grid; place-items: center; width: 18px; height: 28px; margin-left: -8px; border-radius: 6px; cursor: pointer; }
 .sub-toggle::before { content: ""; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
-.sub-list { position: absolute; top: 100%; right: 0; z-index: 60; display: none; min-width: 280px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 14px 30px rgb(12 35 9 / 0.14); }
+.sub-list { position: absolute; top: 100%; right: 0; z-index: 60; display: none; min-width: 280px; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 14px 30px rgb(12 35 9 / 0.14); }
 .has-sub:hover .sub-list, .has-sub:focus-within .sub-list, .has-sub.open .sub-list { display: block; }
 .sub-list a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .sub-list a:hover { background: var(--secondary); }
+.sub-item { position: relative; }
+.sub-list .sub-parent { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.sub-parent::after { content: ""; border: 4px solid transparent; border-left-color: currentColor; margin-right: -4px; }
+.sub-item:hover .sub-parent, .sub-item:focus-within .sub-parent { background: var(--secondary); }
+.sub-fly { position: absolute; top: -9px; left: calc(100% + 8px); display: none; min-width: 280px; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 14px 30px rgb(12 35 9 / 0.14); }
+/* Fills the gap to the flyout so the pointer can cross it. */
+.sub-fly::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 14px; }
+.sub-item:hover .sub-fly, .sub-item:focus-within .sub-fly { display: block; }
 .sub-list small { display: block; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
 .sub-list-mobile { padding-left: 20px; }
 .sub-list-mobile small { display: block; font-size: 12px; }
