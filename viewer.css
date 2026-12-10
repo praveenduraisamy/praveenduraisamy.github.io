@@ -54,6 +54,8 @@
 @media (min-width: 640px) {
   .project-card:has(.project-backer) { display: block; position: relative; }
   .project-card:has(.project-backer) h3 { padding-right: 188px; }
+  /* The line steps down and across from the name, starting about where the name ends. */
+  .project-angle { margin-left: 7em; }
   .project-card:has(.project-backer) .project-logos { position: absolute; top: 32px; right: 32px; padding: 0; }
 }
 .project-btn .xl-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; }
