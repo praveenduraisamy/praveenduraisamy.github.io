@@ -93,6 +93,9 @@
   const columns = [...document.querySelectorAll(".model-column")];
   const choose = () => {
     const id = location.hash.slice(1);
+    // The overview has no cards: a folder or project address moves on to its group's page.
+    const away = !cards.length && /^[a-z0-9-]+$/.test(id) && document.querySelector(`.model-column a[href$="#${id}"]`);
+    if (away) { location.replace(away.href); return; }
     const card = cards.find((c) => c.id === id);
     const folder = card ? card.dataset.category : id;
     for (const column of columns) {
