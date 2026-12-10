@@ -212,7 +212,7 @@
     const pdf = "guide" in button.dataset;
     // The PDF button opens a plain page viewer; the model button opens the Excel-style viewer.
     dialog.classList.toggle("xl-pdf-mode", pdf);
-    title.textContent = pdf ? card.dataset.name + " – " + dialog.querySelector(".xl-guide-name").textContent : card.dataset.name;
+    title.textContent = pdf ? card.dataset.name + " – " + (button.dataset.title || dialog.querySelector(".xl-guide-name").textContent) : card.dataset.name;
     tabs.replaceChildren();
     data.sheets.map((s) => s.name).forEach((name, i) => {
       const tab = el("button", "", name);
