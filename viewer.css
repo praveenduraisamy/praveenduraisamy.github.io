@@ -49,6 +49,11 @@
 .project-backer img { display: block; max-width: 92px; max-height: 28px; }
 /* A single logo sits level with the middle of the card. */
 .project-logos:has(> :only-child) { justify-content: center; }
+/* With investor logos the firm's logo goes to the top corner, so the button row gets the full width. */
+@media (min-width: 640px) {
+  .project-card:has(.project-backer) { display: block; position: relative; }
+  .project-card:has(.project-backer) .project-logos { position: absolute; top: 32px; right: 32px; padding: 0; }
+}
 .project-btn .xl-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; }
 /* PDF viewer: pages only, no sheet bar or tabs. */
 .xl-pdf-mode .xl-top-bar { background: #c62828; }
