@@ -45,6 +45,10 @@
 .project-btn-pdf { background: transparent; color: var(--primary); }
 .project-btn-pdf:hover { background: var(--primary); color: var(--background); }
 .project-btn .pdf-icon { width: 18px; height: 21px; }
+.project-backer { display: grid; place-items: center; align-self: center; height: 40px; min-width: 40px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.project-backer img { display: block; max-width: 92px; max-height: 28px; }
+/* A single logo sits level with the middle of the card. */
+.project-logos:has(> :only-child) { justify-content: center; }
 .project-btn .xl-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; }
 /* PDF viewer: pages only, no sheet bar or tabs. */
 .xl-pdf-mode .xl-top-bar { background: #c62828; }
