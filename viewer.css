@@ -1,7 +1,11 @@
 /* Project rows: title and PDF link, the two company logos, then the model preview. */
-.model-columns { display: grid; column-gap: 0; margin-top: 40px; }
+.model-group { margin-top: 40px; }
+.group-title { margin-bottom: 14px; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.sub-group { display: block; padding: 10px 12px 2px; font-size: 11px; font-weight: 800; color: var(--muted-foreground); }
+.sub-list-mobile .sub-group { padding-left: 16px; }
+.model-columns { display: grid; column-gap: 0; }
 .model-column { min-width: 0; padding: 16px 12px; border-top: 1px solid var(--border); scroll-margin-top: 100px; }
-.model-column h2 { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.model-column h3 { font-size: 20px; font-weight: 800; line-height: 1.3; }
 .model-folder { display: flex; align-items: flex-start; gap: 10px; padding-block: 4px; border-radius: 8px; }
 .model-folder span { min-width: 0; }
 .model-folder:hover span { text-decoration: underline; text-underline-offset: 4px; }
@@ -19,7 +23,7 @@
 }
 /* Four across: the headings share one row, so the first project in every column starts at the same height. */
 @media (min-width: 1024px) {
-  .model-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; border-bottom: 1px solid var(--border); }
+  .model-columns { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); grid-template-rows: auto auto; border-bottom: 1px solid var(--border); }
   .model-column { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
   .model-column + .model-column { border-left: 1px solid var(--border); }
   /* The icon sits above the name, which then has the full column width. */
@@ -151,7 +155,7 @@
 .has-sub { position: relative; display: flex; align-items: center; }
 .sub-toggle { display: grid; place-items: center; width: 18px; height: 28px; margin-left: -8px; border-radius: 6px; cursor: pointer; }
 .sub-toggle::before { content: ""; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
-.sub-list { position: absolute; top: 100%; right: 0; z-index: 60; display: none; min-width: 250px; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 14px 30px rgb(12 35 9 / 0.14); }
+.sub-list { position: absolute; top: 100%; right: 0; z-index: 60; display: none; min-width: 280px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 14px 30px rgb(12 35 9 / 0.14); }
 .has-sub:hover .sub-list, .has-sub:focus-within .sub-list, .has-sub.open .sub-list { display: block; }
 .sub-list a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .sub-list a:hover { background: var(--secondary); }
