@@ -38,6 +38,7 @@
 .project-info h3 { font-weight: 800; line-height: 1.2; }
 .project-meta { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; font-size: clamp(22px, 2.4vw, 30px); }
 .project-name { display: block; margin-top: 10px; font-size: clamp(28px, 3.2vw, 40px); }
+.project-angle { font-size: 0.55em; font-weight: 700; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .project-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 2px solid var(--primary); border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .project-btn-main { background: var(--primary); color: var(--background); }
@@ -52,6 +53,7 @@
 /* With investor logos the firm's logo goes to the top corner, so the button row gets the full width. */
 @media (min-width: 640px) {
   .project-card:has(.project-backer) { display: block; position: relative; }
+  .project-card:has(.project-backer) h3 { padding-right: 188px; }
   .project-card:has(.project-backer) .project-logos { position: absolute; top: 32px; right: 32px; padding: 0; }
 }
 .project-btn .xl-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 4px; }
