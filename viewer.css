@@ -53,7 +53,7 @@
 /* With investor logos the firm's logo goes to the top corner, so the button row gets the full width. */
 @media (min-width: 640px) {
   .project-card:has(.project-backer) { display: block; position: relative; }
-  .project-card:has(.project-backer) h3 { padding-right: 188px; }
+  .project-card:has(.project-backer) .project-meta { padding-right: 188px; }
   /* The line starts where the name ends, stepped a little below it. */
   .project-card .project-name:has(.project-angle) { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 8px; }
   .project-angle { margin-top: 1.3em; }
